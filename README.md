@@ -1,73 +1,43 @@
 # Slide DNA Gallery
 
-A static, self-contained gallery of every slide DNA: **375 original** and **71 new** design-language templates. Each DNA has a `cover.jpg` and a 15-slide `sheet.jpg`. Browse, filter, re-classify, download and export everything as a folder tree.
+Thư viện xem toàn bộ slide DNA (template ngôn ngữ thiết kế cho slide), gồm **DNA gốc** và **DNA mới**. Mỗi DNA có 2 hình:
 
-The UI is built with [HeroUI v3](https://heroui.com) (React, React Aria, Tailwind CSS v4) and Vite.
+- `cover.jpg`: slide bìa, tiêu đề chính là tên template.
+- `sheet.jpg`: tổng hợp 15 layout chuẩn, điền nội dung mẫu bằng tiếng Anh theo purpose phù hợp nhất.
 
-## Open it
+Giao diện dựng bằng [HeroUI v3](https://heroui.com) (React, React Aria, Tailwind CSS v4) và Vite.
 
-- **Just browse:** double-click `index.html`. It works from `file://` (JS and CSS are inlined; images load by relative path).
-- **With export (recommended):** double-click `start.command` (macOS), run `./start.sh` (Linux/macOS) or `start.bat` (Windows). It serves the folder at `http://localhost:8765` and opens your browser. Any static host works too, including GitHub Pages.
+## Cấu trúc thư mục
 
-Browsers block `fetch()` of local files, so **Export all images** needs `http(s)`. Everything else works on `file://`.
+| Thư mục / file | Nội dung |
+|---|---|
+| `by-purpose/` | Hình của các **DNA mới**, xếp theo purpose: `by-purpose/<MÃ - Tên purpose>/<Tên DNA>/cover.jpg + sheet.jpg`. DNA chưa có purpose nằm trong `_Unassigned/`. Mở bằng Finder là xem được ngay, không cần chạy gì. |
+| `images/` | Hình dùng cho gallery: `images/original/<id>/` là DNA gốc, `images/new/<slug>/` là DNA mới. Do script sinh ra, không sửa tay. |
+| `scripts/` | Script sinh dữ liệu: `build-data.mjs` tạo `src/data.json` và `images/`; `build-by-purpose.mjs` tạo `by-purpose/`; `finalize.mjs` gộp bản build thành một file `index.html`. |
+| `src/` | Mã nguồn React của gallery (`App.jsx`, `components/`, `lib/`) và `data.json` (danh sách DNA, purpose, sub-purpose). |
+| `index.html` | **Bản gallery đã build**, chỉ một file, mở trực tiếp là chạy. |
+| `app.html` | File gốc cho Vite khi phát triển (`npm run dev`). Người xem không cần dùng. |
+| `start.command` / `start.sh` / `start.bat` | Mở gallery qua server cục bộ (macOS / Linux / Windows), cần cho chức năng xuất ZIP. |
+| `PROGRESS.md` | Ghi chú tiến độ. |
 
-## Using the gallery
+9 purpose: RPT (Báo cáo), DEC (Ra quyết định), INV (Gọi vốn), PRD (Đề xuất sản phẩm), SAL (Bán hàng), TRW (Đào tạo nhân viên), EDU (Giáo dục), ALN (Thống nhất nội bộ), MKT (Marketing / Thương hiệu).
 
-- Two tabs: **DNA gốc** (original, or your curated set) and **DNA mới** (new).
-- Filter by purpose (9) and sub-purpose, search by name, change the grid density.
-- Click a card for the detail view: large sheet, cover, `←` / `→` to move, `Esc` to close, download buttons, and purpose / sub-purpose selectors.
-- The toolbar has a **Cover | Sheet | Both** switch for all thumbnails. Every card has a **Tags** quick-pick menu to change its purposes and sub-purpose. Changes are stored in your browser's localStorage.
-- Deprecated originals live in their own **Deprecated** tab, with a Restore action.
-- The user's saved tags from the old viewer are baked in at build time from `data/original-picks.json` (the old viewer's `dna-types.json` export), so cloners see them without any import step.
+## Cách mở
 
-## Export all images
+Nhấp đúp `index.html` (chạy được từ `file://`).
 
-The **Export all images** button builds a ZIP in the browser (no server, no CDN) with this tree, using your current picks (or the defaults):
+## Dùng gallery
 
-```
-<Purpose name>/<Sub-purpose>/<DNA name>/<DNA name> [original] cover.jpg
-                                          <DNA name> [new] sheet.jpg
-```
+- Hai tab lớn: **DNA gốc** và **DNA mới**. DNA bị loại nằm trong tab **Deprecated**, có thể khôi phục.
+- Lọc theo purpose và sub-purpose, tìm theo tên, đổi mật độ lưới.
+- Công tắc **Cover | Sheet | Both** trên thanh công cụ đổi kiểu thumbnail.
+- Mỗi thẻ có nút **Tags** để chọn nhanh purpose / sub-purpose. Thay đổi lưu trong localStorage của trình duyệt.
+- Bấm vào thẻ để xem chi tiết: dùng `←` / `→` để chuyển DNA, `Esc` để đóng; có nút tải hình.
 
-Example: `Investment Pitch/Early-stage equity/Glow Glass Investor Deck/Glow Glass Investor Deck [new] cover.jpg`. A DNA with several purposes is written under each of them. DNAs without a sub-purpose go to `(no sub-purpose)`. Tick **Include deprecated** to add a top-level `Deprecated/` folder with the same structure. Choose scope (original / new / both) and kind (cover / sheet / both).
+## Xuất toàn bộ hình
 
-## Develop
+Nút **Export all images** tạo file ZIP ngay trong trình duyệt, theo cây `<Purpose>/<Sub-purpose>/<Tên DNA>/`. Ở đây chọn được phạm vi (gốc / mới / cả hai), loại hình (cover / sheet / cả hai) và tuỳ chọn kèm DNA deprecated.
 
-```bash
-npm install
-npm run dev      # dev server
-npm run build    # writes the single-file index.html at the folder root
-```
+## Lưu ý bản quyền
 
-Commit the built `index.html` so cloners can open it without building.
-
-## Regenerate the data (Vulcan workspace only)
-
-`src/data.json` and `images/` are generated (also from `data/original-picks.json` when present) from the workspace by `scripts/build-data.mjs`:
-
-```bash
-npm run data -- <path/to/Slide-DNA-Viewer> [path/to/types-catalog.md]
-```
-
-It reads the original ids and types from the old viewer's `index.html`, the new DNAs from `new-dna/<slug>/` (names from `dna.json`, purposes from `new-dna/purposes.json`), and the purpose / sub-purpose catalog from `types-catalog.md`. New covers wider than 1920 px are downscaled (needs macOS `sips`). Only `cover.jpg` and `sheet.jpg` are copied. Cloners never need to run this.
-
-## By-purpose folder tree
-
-`by-purpose/` is a plain folder tree of the new DNAs grouped by purpose and sub-purpose:
-
-```
-by-purpose/<TYPE - Full purpose name>/<DNA name>/cover.jpg + sheet.jpg
-by-purpose/_Unassigned/<slug>/        # new DNAs with no entry in purposes.json
-```
-
-Regenerate it (copies images from `images/new/<slug>/`, falling back to the viewer's `new-dna/<slug>/`):
-
-```bash
-node scripts/build-by-purpose.mjs [path/to/Slide-DNA-Viewer]
-```
-
-The folder is rebuilt from scratch on every run, so edit `purposes.json` and re-run rather than editing `by-purpose/` by hand.
-
-## Licensing note
-
-The photographs inside the previews come from public Pinterest searches. They are for **internal template review only** and are not licensed for redistribution or commercial use.
+Ảnh chụp trong các preview lấy từ Pinterest, **chỉ dùng nội bộ để review template**, không được phân phối lại hay dùng thương mại.
