@@ -51,6 +51,23 @@ npm run data -- <path/to/Slide-DNA-Viewer> [path/to/types-catalog.md]
 
 It reads the original ids and types from the old viewer's `index.html`, the new DNAs from `new-dna/<slug>/` (names from `dna.json`, purposes from `new-dna/purposes.json`), and the purpose / sub-purpose catalog from `types-catalog.md`. New covers wider than 1920 px are downscaled (needs macOS `sips`). Only `cover.jpg` and `sheet.jpg` are copied. Cloners never need to run this.
 
+## By-purpose folder tree
+
+`by-purpose/` is a plain folder tree of the new DNAs grouped by purpose and sub-purpose:
+
+```
+by-purpose/<TYPE - Purpose>/<Sub-purpose>/<DNA name>/cover.jpg + sheet.jpg
+by-purpose/_Unassigned/<slug>/        # new DNAs with no entry in purposes.json
+```
+
+Regenerate it (copies images from `images/new/<slug>/`, falling back to the viewer's `new-dna/<slug>/`):
+
+```bash
+node scripts/build-by-purpose.mjs [path/to/Slide-DNA-Viewer]
+```
+
+The folder is rebuilt from scratch on every run, so edit `purposes.json` and re-run rather than editing `by-purpose/` by hand.
+
 ## Licensing note
 
 The photographs inside the previews come from public Pinterest searches. They are for **internal template review only** and are not licensed for redistribution or commercial use.

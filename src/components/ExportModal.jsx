@@ -37,7 +37,7 @@ export default function ExportModal({ isOpen, onOpenChange, all }) {
     setState('running');
     try {
       const blob = await buildZip(entries, { onProgress: setDone, signal: ac.signal });
-      downloadBlob(blob, 'dna-gallery-export.zip');
+      downloadBlob(blob, 'vulcan-writing-dna-export.zip');
       setState('done');
     } catch (e) {
       if (e.name === 'AbortError') { setState('idle'); setDone(0); }
@@ -82,7 +82,7 @@ export default function ExportModal({ isOpen, onOpenChange, all }) {
               </Alert>
             )}
             {state === 'done' && (
-              <Alert status="success"><Alert.Indicator /><Alert.Content><Alert.Description>Done. dna-gallery-export.zip was downloaded.</Alert.Description></Alert.Content></Alert>
+              <Alert status="success"><Alert.Indicator /><Alert.Content><Alert.Description>Done. vulcan-writing-dna-export.zip was downloaded.</Alert.Description></Alert.Content></Alert>
             )}
           </Modal.Body>
           <Modal.Footer>
