@@ -1,0 +1,79 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+@theme {
+  --font-sans: ui-sans-serif, -apple-system, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+html { scroll-behavior: auto; }
+body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+/* Gallery card: cheap to render, skipped when off-screen */
+.dna-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 210px;
+  background: var(--surface);
+  border-radius: 14px;
+  box-shadow: 0 0 0 1px var(--border);
+  transition: box-shadow .15s ease, transform .15s ease;
+  cursor: pointer;
+  text-align: left;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+.dna-card:hover { box-shadow: 0 0 0 1px var(--muted), 0 6px 18px -8px rgb(0 0 0 / .25); transform: translateY(-1px); }
+.dna-card:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.dna-thumb { aspect-ratio: 16 / 9; background: var(--default); display: block; width: 100%; object-fit: cover; }
+.dna-dep { opacity: .55; }
+
+.dna-scroll-x { scrollbar-width: none; }
+.dna-scroll-x::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dna-card { transition: none; }
+  .dna-card:hover { transform: none; }
+}
+
+/* Purpose colours: text/bg pairs (AA >= 4.5:1), light + dark. One hue per purpose. */
+:root {
+  --pc-RPT-h: 262; --pc-DEC-h: 305; --pc-INV-h: 150; --pc-PRD-h: 228; --pc-SAL-h: 55;
+  --pc-TRW-h: 95; --pc-EDU-h: 355; --pc-ALN-h: 25; --pc-MKT-h: 190;
+}
+[data-purpose] {
+  --pc-bg: oklch(0.93 0.045 var(--pc-h));
+  --pc-fg: oklch(0.36 0.1 var(--pc-h));
+  --pc-dot: oklch(0.58 0.15 var(--pc-h));
+}
+.dark [data-purpose] {
+  --pc-bg: oklch(0.33 0.07 var(--pc-h));
+  --pc-fg: oklch(0.9 0.07 var(--pc-h));
+  --pc-dot: oklch(0.75 0.14 var(--pc-h));
+}
+[data-purpose="RPT"] { --pc-h: var(--pc-RPT-h); } [data-purpose="DEC"] { --pc-h: var(--pc-DEC-h); }
+[data-purpose="INV"] { --pc-h: var(--pc-INV-h); } [data-purpose="PRD"] { --pc-h: var(--pc-PRD-h); }
+[data-purpose="SAL"] { --pc-h: var(--pc-SAL-h); } [data-purpose="TRW"] { --pc-h: var(--pc-TRW-h); }
+[data-purpose="EDU"] { --pc-h: var(--pc-EDU-h); } [data-purpose="ALN"] { --pc-h: var(--pc-ALN-h); }
+[data-purpose="MKT"] { --pc-h: var(--pc-MKT-h); }
+
+.dna-pchip { display: flex; flex-direction: column; min-width: 0; max-width: 100%; border-radius: 8px; padding: 3px 8px; background: var(--pc-bg); color: var(--pc-fg); font-size: 11px; line-height: 1.3; font-weight: 600; }
+.dna-pchip > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dna-pchip > .dna-psub { font-weight: 400; font-size: 10.5px; }
+.dna-dot { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 999px; background: var(--pc-dot); }
+.dna-pfilter { max-width: 17rem; }
+.dna-pfilter[data-selected="true"], .dna-pfilter[aria-pressed="true"] { background: var(--pc-bg); color: var(--pc-fg); box-shadow: inset 0 0 0 1.5px var(--pc-dot); }
+.dna-pfilter .dna-pname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.dna-media { position: relative; background: var(--default); }
+.dna-media .dna-thumb + .dna-thumb { border-top: 1px solid var(--background); }
+.dna-view { position: absolute; left: 6px; bottom: 6px; z-index: 2; }
+.dna-card { display: flex; flex-direction: column; align-self: start; cursor: default; }
+.dna-card:hover { transform: none; }
+.dna-card:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.dna-open { display: block; width: 100%; text-align: left; cursor: pointer; }
+.dna-open:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.dna-view { max-width: calc(100% - 12px); }
+.dna-view [role="radiogroup"], .dna-view [role="group"] { max-width: 100%; }
+.dna-view button { min-height: 22px; height: 22px; padding: 0 6px; font-size: 10.5px; min-width: 0; }
+.checkbox:not([data-selected="true"]) .checkbox__control { box-shadow: inset 0 0 0 1.5px var(--muted); }
