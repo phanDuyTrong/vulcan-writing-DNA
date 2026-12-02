@@ -56,7 +56,7 @@ It reads the original ids and types from the old viewer's `index.html`, the new 
 `by-purpose/` is a plain folder tree of the new DNAs grouped by purpose and sub-purpose:
 
 ```
-by-purpose/<TYPE - Purpose>/<Sub-purpose>/<DNA name>/cover.jpg + sheet.jpg
+by-purpose/<TYPE - Full purpose name>/<DNA name>/cover.jpg + sheet.jpg
 by-purpose/_Unassigned/<slug>/        # new DNAs with no entry in purposes.json
 ```
 

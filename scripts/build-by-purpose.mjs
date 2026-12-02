@@ -49,9 +49,8 @@ for (const slug of slugs) {
   let dest;
   if (p) {
     const purposeName = `${p.type} - ${safe(PURPOSE_NAMES[p.type] || p.type)}`;
-    const sub = safe(p.subtype || 'No sub-purpose');
-    dest = uniqueDir(path.join(outDir, purposeName, sub), safe(p.name || slug), slug);
-    counts[`${purposeName} / ${sub}`] = (counts[`${purposeName} / ${sub}`] || 0) + 1;
+    dest = uniqueDir(path.join(outDir, purposeName), safe(p.name || slug), slug);
+    counts[purposeName] = (counts[purposeName] || 0) + 1;
   } else {
     dest = uniqueDir(path.join(outDir, '_Unassigned'), safe(slug), slug);
     counts['_Unassigned'] = (counts['_Unassigned'] || 0) + 1;
