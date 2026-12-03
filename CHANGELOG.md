@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-03 (3)
+- **Đổi purpose 7 DNA mới** theo yêu cầu:
+  - Midnight Sales Team: SAL → TRW (Training Worker)
+  - Bento Feature Tour: PRD → EDU (Student)
+  - Violet Agent Launch: PRD → INV (Investment Pitch)
+  - Azure Sparkle Platform: PRD → INV (Investment Pitch)
+  - Cobalt Serif Pitch: INV → RPT (Report)
+  - Glow Glass Investor Deck: INV → DEC (Management Decision)
+  - Cobalt Lime Report: RPT → DEC, đổi tên thành **Cobalt Lime Decision**
+- Cobalt Lime Decision: tiêu đề slide bìa và tên template giờ là "Cobalt Lime Decision", nhãn trên bìa đổi thành "Decision brief 2026". Đã render lại cover và sheet. Slug thư mục vẫn là `cobalt-lime-report`.
+- Đã cập nhật gallery (`index.html`) và `by-purpose/`: PRD 19, MKT 19, RPT 16, EDU 11, SAL 11, INV 9, DEC 5, TRW 3, ALN 2 (tổng 95).
+
 ## 2026-12-03 (2)
 - **`by-purpose/` khớp với gallery:** `scripts/build-by-purpose.mjs` giờ đọc purpose từ `src/data.json`, cũng là dữ liệu gallery đang dùng, thay vì chỉ đọc `purposes.json`. 15 DNA trước đây nằm trong `_Unassigned` đã được xếp vào đúng purpose như gallery hiển thị, nên `_Unassigned` không còn DNA nào.
 - Số DNA theo purpose: PRD 22, MKT 19, RPT 16, SAL 12, EDU 10, INV 9, DEC 3, ALN 2, TRW 2 (tổng 95).
