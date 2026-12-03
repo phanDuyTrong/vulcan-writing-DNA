@@ -1,4 +1,4 @@
-// Builds by-purpose/<TYPE - Purpose>/<Sub-purpose>/<DNA name>/ from the new DNAs.
+// Builds by-purpose/<TYPE - Purpose>/<DNA name>/ from the new DNAs, using the gallery data (src/data.json).
 // Usage: node scripts/build-by-purpose.mjs [path/to/Slide-DNA-Viewer]
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,10 +20,11 @@ const PURPOSE_NAMES = {
 const safe = s => String(s).replace(/\s*\(candidate\)/gi, '').replace(/[\/\\:*?"<>|]+/g, ' - ')
   .replace(/\s+/g, ' ').replace(/[. ]+$/, '').trim();
 
-const purposes = JSON.parse(fs.readFileSync(path.join(newDnaDir, 'purposes.json'), 'utf8'));
-const slugs = fs.readdirSync(newDnaDir, { withFileTypes: true })
-  .filter(d => d.isDirectory() && !d.name.startsWith('_') && fs.existsSync(path.join(newDnaDir, d.name, 'cover.jpg')))
-  .map(d => d.name);
+// Same source as the gallery: src/data.json (run `npm run data` first), so folders match the tags shown on the HTML.
+const data = JSON.parse(fs.readFileSync(path.join(root, 'src', 'data.json'), 'utf8'));
+const newItems = (data.items || data).filter(i => i.source === 'new');
+const purposes = Object.fromEntries(newItems.filter(i => i.purpose).map(i => [i.key, { type: i.purpose, name: i.name }]));
+const slugs = newItems.map(i => i.key);
 
 fs.rmSync(outDir, { recursive: true, force: true });
 const counts = {};

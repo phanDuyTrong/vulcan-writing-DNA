@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-03 (2)
+- **`by-purpose/` khớp với gallery:** `scripts/build-by-purpose.mjs` giờ đọc purpose từ `src/data.json`, cũng là dữ liệu gallery đang dùng, thay vì chỉ đọc `purposes.json`. 15 DNA trước đây nằm trong `_Unassigned` đã được xếp vào đúng purpose như gallery hiển thị, nên `_Unassigned` không còn DNA nào.
+- Số DNA theo purpose: PRD 22, MKT 19, RPT 16, SAL 12, EDU 10, INV 9, DEC 3, ALN 2, TRW 2 (tổng 95).
+- Lưu ý: tag bạn tự chỉnh trên gallery chỉ lưu trong trình duyệt, không tự đồng bộ vào thư mục.
+
 ## 2026-12-03
 
 ### Gallery
