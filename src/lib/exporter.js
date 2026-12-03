@@ -9,20 +9,21 @@ export const FILE_MSG =
   'Export needs the page to be served over http(s). Double-click start.command (macOS) / start.sh (Linux) / start.bat (Windows) in this folder, or run npx serve / python3 -m http.server; it also works on GitHub Pages.';
 
 /** Plan: [{path, src}] with collision-free DNA folder names. A DNA is written once per purpose. */
-export function planEntries(list, kind, includeDep = false) {
+export function planEntries(list, kind, includeDep = false, levels) {
   const kinds = kind === 'both' ? ['cover', 'sheet'] : [kind];
   const used = new Map();
   const out = [];
   for (const it of list) {
     if (it.isDep && !includeDep) continue;
-    for (const folder of foldersFor(it)) {
+    for (const folder of foldersFor(it, levels)) {
       let base = safeSegment(it.name);
-      const slot = `${folder}/${base}`.toLowerCase();
+      const dir = (name) => (folder ? `${folder}/${name}` : name);
+      const slot = dir(base).toLowerCase();
       if (used.has(slot) && used.get(slot) !== it.id) base = safeSegment(`${it.name} (${it.key})`);
-      used.set(`${folder}/${base}`.toLowerCase(), it.id);
+      used.set(dir(base).toLowerCase(), it.id);
       for (const k of kinds) {
         const nm = base === safeSegment(it.name) ? it : { ...it, name: base };
-        out.push({ path: `${folder}/${base}/${fileName(nm, k)}`, src: it[k] });
+        out.push({ path: `${dir(base)}/${fileName(nm, k)}`, src: it[k] });
       }
     }
   }

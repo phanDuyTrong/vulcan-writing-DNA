@@ -36,7 +36,7 @@ Nhấp đúp `index.html` (chạy được từ `file://`).
 
 ## Xuất toàn bộ hình
 
-Nút **Export all images** tạo file ZIP ngay trong trình duyệt, theo cây `<Purpose>/<Sub-purpose>/<Tên DNA>/`. Ở đây chọn được phạm vi (gốc / mới / cả hai), loại hình (cover / sheet / cả hai) và tuỳ chọn kèm DNA deprecated.
+Nút **Export all images** tạo file ZIP ngay trong trình duyệt, mặc định theo cây `<Purpose>/<Tên DNA>/`. Mục **Folder level** cho thêm cấp Sub-purpose, hoặc bỏ cả hai để xuất phẳng. Ở đây chọn được phạm vi (gốc / mới / cả hai), loại hình (cover / sheet / cả hai) và tuỳ chọn kèm DNA deprecated.
 
 ## Lưu ý bản quyền
 

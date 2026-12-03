@@ -1,0 +1,31 @@
+# Changelog
+
+## 2026-12-03
+
+### Gallery
+- **Bỏ sub-purpose:** xoá sub-purpose của toàn bộ 470 DNA, gồm 375 gốc và 95 mới. Purpose giữ nguyên. Sub-purpose cũ còn lưu trong trình duyệt cũng bị bỏ khi tải trang.
+- **Export, chọn mức thư mục:** thêm 2 ô chọn Purpose và Sub-purpose, mặc định chỉ tick Purpose.
+  - Chỉ Purpose: `<Purpose>/<DNA>/`.
+  - Cả Purpose và Sub-purpose: `<Purpose>/<Sub-purpose>/<DNA>/`.
+  - Không tick ô nào: `<DNA>/`.
+- **Đồng bộ Deprecated từ viewer cũ:** có 328 DNA gốc bị đưa vào tab Deprecated, đúng theo danh sách xuất từ `Slide-DNA-Viewer`, lưu ở `data/original-picks.json`. DNA gốc còn hiển thị: 47. Purpose của gallery giữ nguyên, không lấy purpose trong file xuất.
+
+### DNA mới (85 → 95)
+- **Đổi slug theo tên template:** mọi thư mục DNA mới được đặt lại tên theo tên template, ví dụ `wave-noir` thành `pixel-wave-venture`. Bảng đối chiếu tên cũ và mới nằm ở `Slide-DNA-Viewer/new-dna/_renamed.json`.
+- **Làm lại 16 DNA chưa đạt** theo rule mới của skill: tương phản chữ trên ảnh, ngôn ngữ hình khối, slide nào cũng có hình, màu chart lấy từ key visual, không vẽ lại key visual bằng CSS/SVG. Cả 16 đều đã được duyệt.
+  - `pastel-bento-product-tour` (clear-ui), `cobalt-serif-pitch`, `royal-tile-report` (corp-blue), `midnight-sales-team` (dark-team)
+  - `sunrise-care-brand` (dawn-therapy), `fuel-teal-promo-cards`, `glass-white-product-brief`, `lilac-prism-launch`
+  - `citrus-editorial-plan` (lime-editorial), `slate-teal-advisory`, `painted-season-guide` (solar-terms), `doodle-notebook-lesson`
+  - `emerald-glass-insights`, `emerald-roadmap` (emerald-iso), `pixel-wave-venture` (wave-noir), `soft-cloud-product-poster` (cloud-card)
+- **Thêm 10 DNA mới** từ các hình bị gộp trước đây, mỗi hình một DNA (batch 8):
+  - `azure-sparkle-platform`, `cobalt-lime-report`, `green-exhibit-report`, `grey-phone-showcase`, `indigo-italic-proposal`
+  - `lime-ribbon-plan`, `lime-signal-report`, `pals-classroom`, `pastel-glass-lesson`, `pixel-haze-pitch`
+- `by-purpose/` được dựng lại với 95 DNA. 15 DNA chưa có purpose nằm trong `_Unassigned`.
+
+### Còn lại
+- 44 hình gộp vẫn đang chờ trong `_queue3.md`.
+
+## 2026-12-02
+- Thêm thư mục `by-purpose/`, chứa DNA mới xếp theo purpose.
+- Viết lại README bằng tiếng Việt.
+- Thêm gallery: HeroUI v3, có tab DNA gốc / DNA mới / Deprecated, chọn purpose, xuất ZIP.

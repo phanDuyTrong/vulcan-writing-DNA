@@ -19,13 +19,16 @@ export default function ExportModal({ isOpen, onOpenChange, all }) {
   const [scope, setScope] = useState('both');
   const [kind, setKind] = useState('cover');
   const [incDep, setIncDep] = useState(false);
+  const [byPurpose, setByPurpose] = useState(true);
+  const [bySub, setBySub] = useState(false);
   const [state, setState] = useState('idle'); // idle | running | done | error | blocked
   const [done, setDone] = useState(0);
   const [msg, setMsg] = useState('');
   const abort = useRef(null);
 
   const list = all.filter((i) => scope === 'both' || i.source === scope);
-  const entries = planEntries(list, kind, incDep);
+  const entries = planEntries(list, kind, incDep, { purpose: byPurpose, sub: bySub });
+  const tree = [byPurpose && 'Purpose', bySub && 'Sub-purpose', 'DNA'].filter(Boolean).join(' / ');
   const running = state === 'running';
 
   async function start() {
@@ -61,9 +64,22 @@ export default function ExportModal({ isOpen, onOpenChange, all }) {
           <Modal.CloseTrigger />
           <Modal.Header><Modal.Heading>Export all images</Modal.Heading></Modal.Header>
           <Modal.Body className="flex flex-col gap-5">
-            <p className="text-sm text-muted">Builds one ZIP in your browser, organised as Purpose / Sub-purpose / DNA, using your current tags. A DNA with several purposes appears under each one.</p>
+            <p className="text-sm text-muted">Builds one ZIP in your browser, organised as {tree}, using your current tags.{byPurpose && ' A DNA with several purposes appears under each one.'}</p>
             <Group label="Scope" value={scope} onChange={setScope} disabled={running} options={[['original', 'DNA gốc'], ['new', 'DNA mới'], ['both', 'Both']]} />
             <Group label="Images" value={kind} onChange={setKind} disabled={running} options={[['cover', 'Cover'], ['sheet', 'Sheet'], ['both', 'Both']]} />
+            <div className="flex flex-col gap-2" role="group" aria-label="Folder level">
+              <span className="text-sm font-medium">Folder level</span>
+              <div className="flex gap-5">
+                {[['Purpose', byPurpose, setByPurpose], ['Sub-purpose', bySub, setBySub]].map(([text, on, set]) => (
+                  <Checkbox key={text} isSelected={on} isDisabled={running} onChange={set}>
+                    <Checkbox.Content>
+                      <Checkbox.Control><Checkbox.Indicator /></Checkbox.Control>
+                      <span className="text-sm">{text}</span>
+                    </Checkbox.Content>
+                  </Checkbox>
+                ))}
+              </div>
+            </div>
             <Checkbox isSelected={incDep} isDisabled={running} onChange={setIncDep}>
               <Checkbox.Content>
                 <Checkbox.Control><Checkbox.Indicator /></Checkbox.Control>

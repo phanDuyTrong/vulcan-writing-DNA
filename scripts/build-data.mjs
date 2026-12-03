@@ -11,7 +11,7 @@ const viewer = path.resolve(process.argv[2] || path.join(root, '..', 'Slide-DNA-
 const catalogPath = process.argv[3] || path.join(os.homedir(), '.claude/skills/slide-dna/references/types-catalog.md');
 const MAX_COVER_W = 1920;
 
-// ---- catalog: purposes + sub-purposes
+// ---- catalog: purposes + sub-purpose options (no DNA gets a sub pre-set; users pick one in the UI)
 const PURPOSE_NAMES = { RPT: 'Inform / Report', DEC: 'Management Decision', INV: 'Investment Pitch', PRD: 'Product Proposal', SAL: 'Sales / Client Pitch', TRW: 'Training (Worker)', EDU: 'Education (Student)', ALN: 'Internal Alignment', MKT: 'External Marketing / Brand' };
 const subs = {}; let cur = null;
 for (const line of fs.readFileSync(catalogPath, 'utf8').split('## Slide skeleton')[0].split('\n')) {
@@ -19,15 +19,6 @@ for (const line of fs.readFileSync(catalogPath, 'utf8').split('## Slide skeleton
   if (m && PURPOSE_NAMES[m[1]] && m[2] !== 'Subtype') (subs[m[1]] ||= []).push(m[2].replace(/\s*\(candidate\)/, ''));
 }
 const purposes = Object.keys(PURPOSE_NAMES).map(code => ({ code, name: PURPOSE_NAMES[code], subs: subs[code] || [] }));
-
-const words = t => new Set((t || '').toLowerCase().match(/[a-z]+/g) || []);
-function matchSub(code, text) {
-  const list = subs[code] || []; if (!text) return '';
-  const exact = list.find(x => x.toLowerCase() === text.toLowerCase()); if (exact) return exact;
-  const w = words(text); let best = '', bs = 0;
-  for (const x of list) { const sc = [...words(x)].filter(t => w.has(t)).length; if (sc > bs) { bs = sc; best = x; } }
-  return best;
-}
 
 // ---- images
 function copyImg(src, dst, maxW) {
@@ -67,10 +58,9 @@ for (const slug of fs.readdirSync(newDir).sort()) {
   const a = assigned[slug];
   if (a) fromFile++;
   const purpose = (a && a.type) || meta.type_code || content.type || '';
-  const sub = matchSub(purpose, (a && a.subtype) || content.subtype);
   copyImg(path.join(d, 'cover.jpg'), path.join(root, 'images/new', slug, 'cover.jpg'), MAX_COVER_W);
   copyImg(path.join(d, 'sheet.jpg'), path.join(root, 'images/new', slug, 'sheet.jpg'));
-  items.push({ id: 'new:' + slug, key: slug, name: meta.name, source: 'new', purpose, sub, cover: `images/new/${slug}/cover.jpg`, sheet: `images/new/${slug}/sheet.jpg` });
+  items.push({ id: 'new:' + slug, key: slug, name: meta.name, source: 'new', purpose, sub: '', cover: `images/new/${slug}/cover.jpg`, sheet: `images/new/${slug}/sheet.jpg` });
 }
 // ---- user's saved tags from the old viewer (data/original-picks.json = its "dna-types.json" export), optional
 const picksFile = path.join(root, 'data/original-picks.json');
@@ -78,14 +68,11 @@ let applied = 0, deprecatedCount = 0;
 const P = fs.existsSync(picksFile) ? JSON.parse(fs.readFileSync(picksFile, 'utf8')) : null;
 const depr = new Set(((P && P.deprecated) || []).map(d => String(d.id || d)));
 for (const it of items) {
-  it.purposes = [{ code: it.purpose, sub: it.sub }];
-  if (!P || it.source !== 'original') continue;
-  const types = (P.all && P.all[it.key]) || (P.changes || []).find(c => String(c.id) === it.key)?.types;
-  const subOf = t => { const v = P.subpurposes && (P.subpurposes['orig:' + it.key] ?? P.subpurposes[it.key]); const s = typeof v === 'string' ? v : v && (v.type === t || !v.type) ? v.subtype : ''; return matchSub(t, s); };
-  if (types && types.length) { it.purposes = types.map(t => ({ code: t, sub: subOf(t) })); applied++; }
-  else it.purposes = [{ code: it.purpose, sub: subOf(it.purpose) }];
-  it.purpose = it.purposes[0].code; it.sub = it.purposes[0].sub;
-  if (depr.has(it.key)) { it.deprecated = true; deprecatedCount++; }
+  // deprecated ids as the old viewer stores them: bare id (original) or "new:<slug>"
+  if (depr.has(it.source === 'new' ? it.id : it.key)) { it.deprecated = true; deprecatedCount++; }
+  const types = it.source === 'original' && P && ((P.all && P.all[it.key]) || (P.changes || []).find(c => String(c.id) === it.key)?.types);
+  if (types && types.length) { it.purpose = types[0]; applied++; }
+  it.purposes = (types && types.length ? types : [it.purpose]).map(code => ({ code, sub: '' }));
 }
 const out = { generated: new Date().toISOString().slice(0, 10), purposes, items };
 fs.writeFileSync(path.join(root, 'src/data.json'), JSON.stringify(out));

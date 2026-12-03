@@ -25,6 +25,16 @@ export function normPurposes(p) {
   return out.length ? out : null;
 }
 
+/** One-time cleanup: drop sub-purposes saved before they were cleared everywhere. */
+export function clearSubs(picks) {
+  return Object.fromEntries(
+    Object.entries(picks || {}).map(([id, p]) => {
+      const list = normPurposes(p);
+      return [id, list ? { purposes: list.map((e) => ({ code: e.code, sub: '' })) } : p];
+    }),
+  );
+}
+
 /** Apply user overrides + restored flags on top of the generated defaults. */
 export function effective(item, picks, restored) {
   const list = normPurposes(picks[item.id]) || item.purposes;
@@ -56,10 +66,14 @@ export function fileName(it, kind) {
   return `${safeSegment(it.name, 100)} [${sourceLabel(it)}] ${kind}.jpg`;
 }
 
-/** One folder per purpose: "<Purpose name>/<sub>" (deprecated ones under "Deprecated/"). */
-export function foldersFor(it) {
-  return it.purposes.map((p) => {
-    const base = `${safeSegment(purposeByCode[p.code]?.name || p.code)}/${safeSegment(p.sub || NO_SUB)}`;
-    return it.isDep ? `Deprecated/${base}` : base;
-  });
+/** Folders (without the DNA name) for the chosen levels; '' = ZIP root. Deprecated ones under "Deprecated/". */
+export function foldersFor(it, levels = { purpose: true, sub: false }) {
+  const folders = it.purposes.map((p) =>
+    [
+      it.isDep && 'Deprecated',
+      levels.purpose && safeSegment(purposeByCode[p.code]?.name || p.code),
+      levels.sub && safeSegment(p.sub || NO_SUB),
+    ].filter(Boolean).join('/'),
+  );
+  return [...new Set(folders)];
 }

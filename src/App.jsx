@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Button, Label, ListBox, SearchField, Select, Slider, Tabs, ToggleButton, Tooltip } from '@heroui/react';
-import { items, purposes, purposeByCode, effective, matchesPurpose, normPurposes, NO_SUB } from './lib/catalog.js';
+import { items, purposes, purposeByCode, effective, matchesPurpose, normPurposes, clearSubs, NO_SUB } from './lib/catalog.js';
 import { load, save } from './lib/storage.js';
 import Card, { ViewToggle } from './components/Card.jsx';
 import Detail from './components/Detail.jsx';
@@ -9,6 +9,7 @@ import { IconImages, IconMonitor, IconMoon, IconSun } from './components/icons.j
 
 const K_PICKS = 'dna-gallery-picks';
 const K_REST = 'dna-gallery-restored';
+const K_SUBS_CLEARED = 'dna-gallery-subs-cleared';
 const K_VIEW = 'dna-gallery-view';
 const K_UI = 'dna-gallery-ui';
 const K_THEME = 'dna-gallery-theme';
@@ -57,7 +58,14 @@ export default function App() {
   const ui0 = useMemo(() => load(K_UI, {}), []);
   const [tab, setTab] = useState(['new', 'dep'].includes(ui0.tab) ? ui0.tab : 'original');
   const [density, setDensity] = useState(Math.min(8, Math.max(2, ui0.density || 5)));
-  const [picks, setPicks] = useState(() => load(K_PICKS, {}));
+  const [picks, setPicks] = useState(() => {
+    const saved = load(K_PICKS, {});
+    if (load(K_SUBS_CLEARED, false)) return saved;
+    const cleared = clearSubs(saved);
+    save(K_PICKS, cleared);
+    save(K_SUBS_CLEARED, true);
+    return cleared;
+  });
   const [restoredIds, setRestoredIds] = useState(() => { const v = load(K_REST, []); return Array.isArray(v) ? v : []; });
   const view0 = useMemo(() => load(K_VIEW, {}), []);
   const [globalView, setGlobalView] = useState(['cover', 'sheet', 'both'].includes(view0.global) ? view0.global : 'cover');
