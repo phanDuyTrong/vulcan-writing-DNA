@@ -1,5 +1,69 @@
 # Changelog
 
+## 2026-12-08: tổng kết đợt push
+- **15 DNA mới** (95 → 110). Mỗi DNA làm từ một ảnh Eagle trước đây bị gộp:
+  - batch 9 + 10 (9 DNA): Bauhaus Block Strategy (MKT), Cobalt Device Showcase (PRD), Coral Social Agency (MKT), Halftone Insight Report (RPT), Ink Tile Lesson (EDU), Lime Swirl Platform (PRD), Mint Clinic Launch (PRD), Night Flight Product Tour (PRD), Pop Tile Rollout (ALN).
+  - task chạy theo lịch (6 DNA): xem mục "2026-12-08" bên dưới.
+- **Ngừng làm hình gộp:** 29 dòng còn lại trong `_queue3.md` chuyển sang `paused` theo quyết định của user.
+- **Check lại 64 DNA đợt đầu** theo rule mới: 29 giữ nguyên, 12 sửa nhẹ, 23 regen. Cả 35 DNA không đạt đã được xử lý xong, chi tiết ở các mục regen A, regen B và sửa nhẹ bên dưới.
+
+## 2026-12-08 (regen B)
+- **Làm lại 9/11 DNA bị đánh "regen"** (giữ slug/ref/purpose; key visual thay bằng ảnh/render thật, nguồn trong `img/SOURCES.md`; `dna.imagery` sửa lại; QA 0 lỗi; `_recheck` ghi `regen → done`):
+  - `orbit-progress-report`: vòng/cầu/khối CSS → 8 render kính xanh 3D (torus, đĩa, khối) trên nền đen.
+  - `retro-quest-lesson`: skyline/gameboy CSS thô → pixel art thật (thành phố pastel, hoàng hôn cọ, máy game hồng, mây).
+  - `red-fluted-sales-profile`: sọc fluted + vòng CSS → ảnh ánh đỏ (kính gân, silhouette mặt trời đỏ, light streak, văn phòng).
+  - `sky-card-product-brief`: cầu/khối CSS → ảnh tay trên nền trời, cánh đồng, drone, đồi xanh.
+  - `horizon-glass-lesson`: cầu gradient CSS → ảnh Trăng (Wikimedia PD), Trái Đất, Sao Hoả, Sao Mộc, biển đêm.
+  - `space-grid-lesson`: cung hành tinh CSS → ảnh rìa Trái Đất/Sao Hoả từ quỹ đạo, viền mờ vào nền đen.
+  - `electric-blue-fintech-deck`: thẻ/ví CSS → render thẻ kính 3D, ví kính + chân dung ánh xanh.
+  - `violet-agent-launch`: vệt chéo CSS → render tia sáng tím + chân dung chuyển động, silhouette.
+  - `steel-grid-research-pack`: thẻ kính CSS + slide trống → ảnh sản phẩm yến mạch tông thép lạnh.
+  - `teal-path-kickoff`: con đường/vòm CSS không có người → minh hoạ người đi đường, nhóm họp, nhóm ăn mừng; khung vòm như ref.
+  - `pop-arcade-contest-pack`: mặt robot CSS thô → minh hoạ pop viền đậm (máy làm sticker, máy kẹo, cúp + tay, joystick, bục giải).
+- Đợt sau (cùng ngày) làm nốt 2 DNA trên → regen B đủ 11/11.
+
+## 2026-12-08 (regen A)
+- **Làm lại 8/12 DNA bị đánh "regen"** (giữ slug/ref/purpose; key visual thay bằng ảnh/render thật từ Pinterest, nguồn trong `img/SOURCES.md`; QA 0 lỗi; `_recheck` ghi `regen → done`):
+  - `azure-rd-report`: quả cầu CSS phẳng → render kính xanh 3D (đĩa, vòng, cầu).
+  - `cobalt-product-intro`: chai hồng vẽ CSS → ảnh streetwear hồng trên nền trời xanh; nội dung mock đổi sang áo hoodie cho khớp ref.
+  - `cobalt-tech-report`: cầu CSS + slide trống → render kính/khối phát sáng trên nền đen.
+  - `orange-glass-pitch`: vòng cung CSS đồng tâm → render dải cam 3D bóng.
+  - `midnight-glass-briefing`: cầu CSS lặp → ảnh sản phẩm/thực phẩm tông xanh tối như ref.
+  - `mint-bento-report`: cầu/viên nhộng CSS → điêu khắc 3D đen trắng trong ô bento.
+  - `glass-aurora-proposal`: ô gradient + cầu CSS → render kính óng ánh pastel.
+  - `meadow-blue-product-launch`: sóng xanh SVG → ảnh đồi cỏ/trời xanh thật.
+  - `crimson-growth-proposal`: khối gradient đỏ → ảnh kiến trúc đen trắng thật; thêm thanh nav mảnh như ref.
+  - `indigo-neon-pitch`: chỉ vệt sáng CSS → render orb, vòng năng lượng, kính xanh 3D; sửa chữ gradient bị cắt chân.
+  - `lime-ledger-report`: blob/cột CSS → ảnh người đeo VR, isometric 3D, bản đồ 3D xanh.
+  - `neon-poster-brand-story`: quỹ đạo, tia sét CSS → collage người/tay/loa đen trắng cắt nền trên khối màu.
+- Đợt sau (cùng ngày) làm nốt 4 DNA trên → regen A đủ 12/12.
+
+## 2026-12-08 (sửa nhẹ)
+- **Sửa nhẹ 12 DNA được triage đánh "sửa nhẹ"** (chỉ sửa slide lỗi, giữ slug/ref/purpose, QA 0 lỗi; `_recheck` ghi `sửa nhẹ → done`):
+  - `glow-glass-investor-deck`: cover + closing bỏ dải trắng cứng, glow tan dần; cover thêm hàng số liệu; slide quote thêm thẻ 9→2.
+  - `cloud-blob-lectures`: nền đa dạng (slide 3 gradient trời sáng, slide 7 + 12 navy đậm); timeline thêm ảnh blob thật + title lớn.
+  - `fluid-gradient-launch`: gradient đậm hơn + lớp hạt chấm như ref; slide 4 và 14 nền tối; slide 4 lấp khoảng trống.
+  - `green-arc-launch`: cover thay ảnh trông AI bằng ảnh sạc xe thật (Pinterest).
+  - `moss-serum-launch`: slide 4 nền đỏ thêm ảnh dương xỉ + số "14 days".
+  - `neon-noir-report`: cover, slide 14, 15 thay ô vuông CSS bằng 3 render voxel 3D thật (Pinterest).
+  - `moss-dial-decision-brief`: thêm 2 ảnh rêu thật (slide 4, slide quote 13).
+  - `paper-bento-lesson`: 5 blob có thêm mắt như nhân vật blob của ref.
+  - `pink-pixel-agency-deck`: thêm mascot khủng long pixel (Pinterest) ở cover; slide "garden" bỏ bông lặp, thay bằng khủng long lớn.
+  - `pixel-meadow-lesson`: cáo SVG vẽ tay → sprite cáo pixel thật (Pinterest); bỏ đồi ở slide 5, 7, 11, 12.
+  - `callout-spec-poster`: slide "4 things" và steps thêm số spec lớn lấp chỗ trống.
+  - `yellow-mark-proposal`: chart "Direct share" cột trùng màu nền → cột xám + cột đích vàng.
+- Đã chạy lại `build-index.mjs`, `npm run data`, `npm run build`, `build-by-purpose.mjs`. Chưa commit.
+
+## 2026-12-08
+- **6 DNA mới từ hàng đợi queue 3** (mỗi DNA một ảnh Eagle, ảnh thật lấy từ Pinterest/Behance, QA 0 lỗi):
+  - Coral Lime Creative Kit · `coral-lime-creative-kit` · MKT
+  - Magenta Rock Launch · `magenta-rock-launch` · PRD
+  - Sorbet Bubble Launch · `sorbet-bubble-launch` · PRD
+  - Cloud Hill Beauty · `cloud-hill-beauty` · PRD
+  - Pastel Block Pitch · `pastel-block-pitch` · INV (hàng đợi ghi SAL; nội dung gọi vốn nên chọn INV)
+  - Painted Strata Proposal · `painted-strata-proposal` · SAL (hàng đợi ghi MKT; tham chiếu là trang web công ty tuyển dụng nên chọn SAL; có menu kiểu web vì tham chiếu có)
+- Đã chạy lại `build-index.mjs`, `npm run data`, `npm run build`, `build-by-purpose.mjs`. Chưa commit.
+
 ## 2026-12-03 (3)
 - **Đổi purpose 7 DNA mới** theo yêu cầu:
   - Midnight Sales Team: SAL → TRW (Training Worker)
