@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-09
+- **Sửa 8 DNA** (render lại, QA 0 lỗi, cover và sheet tạo lại):
+  - `electric-blue-fintech-deck`: làm lại cover, tiêu đề mảnh căn giữa ở trên và card phát sáng ở giữa, không còn chồng chéo. Slide 13: cột quote thu về 860px nên câu xuống 2 dòng, ảnh card hoà vào nền navy.
+  - `horizon-glass-lesson`: đồng bộ màu. Cover chuyển dần từ xanh (trái) sang hổ phách (phải), các slide khác tăng lớp sáng xanh ở đáy.
+  - `ivory-hardware-reveal`: 7 ảnh sản phẩm được tách nền thành PNG, đặt lớn ở các slide 1, 3, 4, 5, 6, 13, 14, 15. Bỏ bóng đổ, chỉ object sáng gần màu nền có viền bóng rất nhẹ. Ảnh tai nghe gốc nhỏ nên xem full-size hơi mềm.
+  - `lime-ledger-report`: cover và slide "Thank you" thay ảnh người đeo VR bằng minh hoạ isometric (nhà kính robot; ruộng ngô và drone). Cả deck giờ cùng một phong cách minh hoạ.
+  - `meadow-blue-product-launch`: cover bỏ hết thành phần web (nav, pill, CTA, card mock). Thanh nav web cũng bỏ trên cả 15 slide, chỉ giữ logo nhỏ.
+  - `midnight-glass-briefing`: thay toàn bộ ảnh thật bằng 8 ảnh kính trừu tượng (khối kính, cầu, vòng, lăng kính, ánh xanh dịu) trên mọi slide có ảnh. Slide 14 bỏ gauge và thanh kính trống sót lại.
+  - `pastel-bento-product-tour`: cover bỏ bento, giờ là một tile kem lớn với tiêu đề to, quả cầu gradient và metadata gọn.
+  - `violet-curve-showcase`: đĩa gradient phẳng đổi thành quả cầu kính violet có vòng quỹ đạo, áp dụng ở cover, section, quote, "The final unit" và slide cuối.
+- **Gallery:** đường dẫn ảnh DNA mới có thêm `?v=<mã băm nội dung>`, nên trình duyệt và GitHub Pages tải lại ảnh khi ảnh đổi, không hiện bản cũ trong cache. Đã cập nhật `index.html`, `src/data.json`, `images/new` và `by-purpose/`.
+
 ## 2026-12-08: tổng kết đợt push
 - **15 DNA mới** (95 → 110). Mỗi DNA làm từ một ảnh Eagle trước đây bị gộp:
   - batch 9 + 10 (9 DNA): Bauhaus Block Strategy (MKT), Cobalt Device Showcase (PRD), Coral Social Agency (MKT), Halftone Insight Report (RPT), Ink Tile Lesson (EDU), Lime Swirl Platform (PRD), Mint Clinic Launch (PRD), Night Flight Product Tour (PRD), Pop Tile Rollout (ALN).

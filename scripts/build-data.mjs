@@ -5,6 +5,9 @@ import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+// content hash → ?v= so browsers and GitHub Pages refetch a DNA image only when it really changed
+const ver = f => createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0, 8);
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const viewer = path.resolve(process.argv[2] || path.join(root, '..', 'Slide-DNA-Viewer'));
@@ -60,7 +63,7 @@ for (const slug of fs.readdirSync(newDir).sort()) {
   const purpose = (a && a.type) || meta.type_code || content.type || '';
   copyImg(path.join(d, 'cover.jpg'), path.join(root, 'images/new', slug, 'cover.jpg'), MAX_COVER_W);
   copyImg(path.join(d, 'sheet.jpg'), path.join(root, 'images/new', slug, 'sheet.jpg'));
-  items.push({ id: 'new:' + slug, key: slug, name: meta.name, source: 'new', purpose, sub: '', cover: `images/new/${slug}/cover.jpg`, sheet: `images/new/${slug}/sheet.jpg` });
+  items.push({ id: 'new:' + slug, key: slug, name: meta.name, source: 'new', purpose, sub: '', cover: `images/new/${slug}/cover.jpg?v=${ver(path.join(root, 'images/new', slug, 'cover.jpg'))}`, sheet: `images/new/${slug}/sheet.jpg?v=${ver(path.join(root, 'images/new', slug, 'sheet.jpg'))}` });
 }
 // ---- user's saved tags from the old viewer (data/original-picks.json = its "dna-types.json" export), optional
 const picksFile = path.join(root, 'data/original-picks.json');
