@@ -1,6 +1,11 @@
 # Changelog
 
+## 2026-12-10
+- **Sửa cover `callout-spec-poster`:** khung chọn giờ ôm đúng thân ống kính. Hai callout "Glass core" và "Silent motor" có đường dẫn thẳng hàng với dòng tiêu đề callout; chấm tròn đặt trên vành kính và vòng lấy nét. Bỏ các vạch ngoặc bị lệch, "Glass core" căn phải về phía đường dẫn. Cover và sheet đã render lại, QA 0 lỗi.
+
 ## 2026-12-09
+- **Làm lại `cobalt-serif-pitch` → "Cobalt Serif Report"** (RPT, giữ slug; user thấy bản cũ đơn điệu): đổi tên ở cover, `dna.json` và `purposes.json`; nội dung mock thành báo cáo năm 2027 của Larkspur Health. Có 15 kiểu bố cục, chỉ một slide UI mock; serif cỡ lớn làm điểm nhấn mỗi slide, có lề thoáng; thêm tông cobalt và nền giấy màu đá; 9 ảnh tĩnh vật/kiến trúc biên tập lấy từ Pinterest (`img/SOURCES.md`). Bỏ hẳn motif cột bar theo góp ý. QA 0 lỗi.
+- **Làm lại `fuel-teal-promo-cards`** (MKT, giữ slug và tên; user thấy bản cũ thiếu "wow"): tiêu đề lớn đè lên ảnh; nền đổi luân phiên đêm / teal / xanh lá / tím xanh, bỏ hết slide nền trắng. Motif chung là cung và đĩa phẳng cạnh sắc cắt góc ảnh, theo poster gốc; không dùng vòng sáng mờ và render kính kiểu AI theo góp ý. Slide số liệu có thiết kế riêng: cột nổi bật + ngoặc nối sang "13x", scorecard dạng thanh + đĩa tổng, so sánh chia đôi. Có 15 kiểu bố cục. Ảnh có logo TOTAL bị bỏ, cover đổi sang ảnh người trong xe. QA 0 lỗi.
 - **Sửa 8 DNA** (render lại, QA 0 lỗi, cover và sheet tạo lại):
   - `electric-blue-fintech-deck`: làm lại cover, tiêu đề mảnh căn giữa ở trên và card phát sáng ở giữa, không còn chồng chéo. Slide 13: cột quote thu về 860px nên câu xuống 2 dòng, ảnh card hoà vào nền navy.
   - `horizon-glass-lesson`: đồng bộ màu. Cover chuyển dần từ xanh (trái) sang hổ phách (phải), các slide khác tăng lớp sáng xanh ở đáy.
