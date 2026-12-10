@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-10
+- **`callout-spec-poster`: chuyển accent sang cam thật, bỏ sắc hồng/màu da.** Accent solid đổi #DF8C75 → #F5852F trên toàn deck (số thứ tự, tiêu đề cột bảng, dấu quote, chấm, đường kẻ) và trong `dna.json`. Chart dùng gradient cam #FFB25C → #F5852F → #D9531A cho cột Wk 4 (gradient dọc), card bước 4, hub "Lens 35", hàng tổng bảng Prime range, chip "New", đường timeline và đường nối. Chữ trên gradient là navy đậm #1B2330. Cột Lens 35 trong bảng so sánh giữ nền cam mờ phẳng. `dna.json` thêm token `accent_gradient`. Cover và sheet render lại, QA 0 lỗi.
 - **Sửa cover `callout-spec-poster`:** khung chọn giờ ôm đúng thân ống kính. Hai callout "Glass core" và "Silent motor" có đường dẫn thẳng hàng với dòng tiêu đề callout; chấm tròn đặt trên vành kính và vòng lấy nét. Bỏ các vạch ngoặc bị lệch, "Glass core" căn phải về phía đường dẫn. Cover và sheet đã render lại, QA 0 lỗi.
 
 ## 2026-12-09
