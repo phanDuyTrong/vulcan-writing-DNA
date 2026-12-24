@@ -3,7 +3,7 @@ import { Button, Chip, Modal } from '@heroui/react';
 import { fileName } from '../lib/catalog.js';
 import PurposeChip from './PurposeChip.jsx';
 import TagEditor from './TagEditor.jsx';
-import { downloadUrl } from '../lib/exporter.js';
+import { downloadUrl, sheetFiles } from '../lib/exporter.js';
 import { IconChevL, IconChevR, IconDownload } from './icons.jsx';
 
 const TYPING = 'input, textarea, select, [contenteditable="true"], [role="listbox"], [role="option"], [role="combobox"], [aria-haspopup="listbox"]';
@@ -42,7 +42,9 @@ export default function Detail({ it, pos, total, onClose, onStep, onPick, onRest
               </Modal.Header>
               <Modal.Body className="grid min-h-0 grid-cols-1 gap-5 overflow-y-auto lg:grid-cols-[minmax(0,1fr)_300px]">
                 <div className="min-w-0">
-                  <img key={it.id} src={it.sheet} alt={`Contact sheet for ${it.name}`} decoding="async" className="w-full rounded-xl bg-default" style={{ boxShadow: '0 0 0 1px var(--border)' }} />
+                  {(it.sheets || [it.sheet]).map((src, i) => (
+                    <img key={it.id + i} src={src} alt={`Contact sheet ${i + 1} for ${it.name}`} decoding="async" className={`w-full rounded-xl bg-default${i ? ' mt-3' : ''}`} style={{ boxShadow: '0 0 0 1px var(--border)' }} />
+                  ))}
                 </div>
                 <aside className="flex min-w-0 flex-col gap-4">
                   <img key={it.id + 'c'} src={it.cover} alt={`Cover of ${it.name}`} className="w-full rounded-xl bg-default" style={{ aspectRatio: '16/9', objectFit: 'cover', boxShadow: '0 0 0 1px var(--border)' }} />
@@ -58,7 +60,7 @@ export default function Detail({ it, pos, total, onClose, onStep, onPick, onRest
 
                   <div className="flex flex-col gap-2">
                     <Button variant="primary" onPress={() => downloadUrl(it.cover, fileName(it, 'cover'))}><IconDownload />Download cover</Button>
-                    <Button variant="secondary" onPress={() => downloadUrl(it.sheet, fileName(it, 'sheet'))}><IconDownload />Download sheet</Button>
+                    <Button variant="secondary" onPress={() => sheetFiles(it).forEach(([k, src]) => downloadUrl(src, fileName(it, k)))}><IconDownload />Download {it.sheets ? 'sheets' : 'sheet'}</Button>
                     {it.isDep && <Button variant="secondary" onPress={() => onRestore(it.id)}>Restore</Button>}
                   </div>
                   <p className="text-xs text-muted">Use the left and right arrow keys to move between DNAs. Esc closes.</p>

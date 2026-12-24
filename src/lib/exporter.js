@@ -8,6 +8,9 @@ export function isFileProtocol() {
 export const FILE_MSG =
   'Export needs the page to be served over http(s). Double-click start.command (macOS) / start.sh (Linux) / start.bat (Windows) in this folder, or run npx serve / python3 -m http.server; it also works on GitHub Pages.';
 
+/** [[kind, src]] of the contact sheets: one for most DNAs, three for the 36-slide ones. */
+export const sheetFiles = (it) => (it.sheets ? it.sheets.map((src, i) => [`sheet-${i + 1}`, src]) : [['sheet', it.sheet]]);
+
 /** Plan: [{path, src}] with collision-free DNA folder names. A DNA is written once per purpose. */
 export function planEntries(list, kind, includeDep = false, levels) {
   const kinds = kind === 'both' ? ['cover', 'sheet'] : [kind];
@@ -23,7 +26,7 @@ export function planEntries(list, kind, includeDep = false, levels) {
       used.set(dir(base).toLowerCase(), it.id);
       for (const k of kinds) {
         const nm = base === safeSegment(it.name) ? it : { ...it, name: base };
-        out.push({ path: `${dir(base)}/${fileName(nm, k)}`, src: it[k] });
+        for (const [kk, src] of k === 'sheet' ? sheetFiles(it) : [[k, it[k]]]) out.push({ path: `${dir(base)}/${fileName(nm, kk)}`, src });
       }
     }
   }

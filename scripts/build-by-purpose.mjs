@@ -39,7 +39,7 @@ function uniqueDir(parent, name, slug) {
 
 function copyImages(slug, dest) {
   fs.mkdirSync(dest, { recursive: true });
-  for (const f of ['cover.jpg', 'sheet.jpg']) {
+  for (const f of ['cover.jpg', 'sheet.jpg', 'sheet-1.jpg', 'sheet-2.jpg', 'sheet-3.jpg']) {
     const src = [path.join(imagesDir, slug, f), path.join(newDnaDir, slug, f)].find(p => fs.existsSync(p));
     if (src) fs.copyFileSync(src, path.join(dest, f));
   }

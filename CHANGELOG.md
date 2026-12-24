@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-24
+- **Thêm 11 DNA mới (110 → 121)**, mỗi DNA có 36 slide và 3 sheet (`sheet-1/2/3.jpg`), Trong đã duyệt:
+  - Management Decision (nhóm có 7): Crossroad Arrow Decision, Color Overlap Strategy.
+  - Training (Worker) (nhóm có 9): Hazard Stripe Floor Training, Quarter Circle Course, Ribbon Capsule Workshop, Soft Shape Training, Tone Glyph Lessons, Plum Cluster Course.
+  - Internal Alignment (nhóm có 6): Four Color Kickoff, Paper Cut Principles, Spectrum Fold Plan.
+- **Các bộ không duyệt** không vào gallery, lưu ở `Slide-DNA-Viewer/new-dna/_archive/`. Danh sách ref: `Slide-DNA-Viewer/new-dna/_plans/fill-19-refs.md`.
+- **Gallery và viewer hiện được 3 sheet** cho DNA 36 slide; DNA có một `sheet.jpg` giữ nguyên. `build-data.mjs` và `build-by-purpose.mjs` cũng đọc được `sheet-1/2/3.jpg`. Ảnh của DNA cũ không copy lại, nên các DNA đang ghi "Chưa build lại gallery" vẫn hiện bản cũ.
+
 ## 2026-12-10
 - **`callout-spec-poster`: chuyển accent sang cam thật, bỏ sắc hồng/màu da.** Accent solid đổi #DF8C75 → #F5852F trên toàn deck (số thứ tự, tiêu đề cột bảng, dấu quote, chấm, đường kẻ) và trong `dna.json`. Chart dùng gradient cam #FFB25C → #F5852F → #D9531A cho cột Wk 4 (gradient dọc), card bước 4, hub "Lens 35", hàng tổng bảng Prime range, chip "New", đường timeline và đường nối. Chữ trên gradient là navy đậm #1B2330. Cột Lens 35 trong bảng so sánh giữ nền cam mờ phẳng. `dna.json` thêm token `accent_gradient`. Cover và sheet render lại, QA 0 lỗi.
 - **Sửa cover `callout-spec-poster`:** khung chọn giờ ôm đúng thân ống kính. Hai callout "Glass core" và "Silent motor" có đường dẫn thẳng hàng với dòng tiêu đề callout; chấm tròn đặt trên vành kính và vòng lấy nét. Bỏ các vạch ngoặc bị lệch, "Glass core" căn phải về phía đường dẫn. Cover và sheet đã render lại, QA 0 lỗi.

@@ -55,15 +55,18 @@ if (fs.existsSync(pj)) assigned = JSON.parse(fs.readFileSync(pj, 'utf8')); else 
 let fromFile = 0;
 for (const slug of fs.readdirSync(newDir).sort()) {
   const d = path.join(newDir, slug);
-  if (!fs.existsSync(path.join(d, 'sheet.jpg'))) continue;
+  // 15-slide DNAs have one sheet.jpg; 36-slide DNAs have sheet-1/2/3.jpg
+  const sheetNames = fs.existsSync(path.join(d, 'sheet.jpg')) ? ['sheet.jpg'] : ['sheet-1.jpg', 'sheet-2.jpg', 'sheet-3.jpg'];
+  if (!sheetNames.every(f => fs.existsSync(path.join(d, f)))) continue;
   const meta = JSON.parse(fs.readFileSync(path.join(d, 'dna.json'), 'utf8')).meta;
   let content = {}; try { content = JSON.parse(fs.readFileSync(path.join(d, 'content.json'), 'utf8')); } catch {}
   const a = assigned[slug];
   if (a) fromFile++;
   const purpose = (a && a.type) || meta.type_code || content.type || '';
   copyImg(path.join(d, 'cover.jpg'), path.join(root, 'images/new', slug, 'cover.jpg'), MAX_COVER_W);
-  copyImg(path.join(d, 'sheet.jpg'), path.join(root, 'images/new', slug, 'sheet.jpg'));
-  items.push({ id: 'new:' + slug, key: slug, name: meta.name, source: 'new', purpose, sub: '', cover: `images/new/${slug}/cover.jpg?v=${ver(path.join(root, 'images/new', slug, 'cover.jpg'))}`, sheet: `images/new/${slug}/sheet.jpg?v=${ver(path.join(root, 'images/new', slug, 'sheet.jpg'))}` });
+  for (const f of sheetNames) copyImg(path.join(d, f), path.join(root, 'images/new', slug, f));
+  const sheets = sheetNames.map(f => `images/new/${slug}/${f}?v=${ver(path.join(root, 'images/new', slug, f))}`);
+  items.push({ id: 'new:' + slug, key: slug, name: meta.name, source: 'new', purpose, sub: '', cover: `images/new/${slug}/cover.jpg?v=${ver(path.join(root, 'images/new', slug, 'cover.jpg'))}`, sheet: sheets[0], ...(sheets.length > 1 ? { sheets } : {}) });
 }
 // ---- user's saved tags from the old viewer (data/original-picks.json = its "dna-types.json" export), optional
 const picksFile = path.join(root, 'data/original-picks.json');
