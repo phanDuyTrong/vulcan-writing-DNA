@@ -1,5 +1,34 @@
 # Changelog
 
+## 2026-12-25
+- **Thêm 12 DNA thành template theo chủ đề (đợt 2, prompt v4.2), Trong đã duyệt từng bộ.** 12–16 slide mỗi bộ. Trong nhóm này, kết bài theo sub-purpose và chính tả kiểu Mỹ. Ảnh Pinterest được thay bằng hình tự render, ảnh Unsplash hoặc Pexels.
+  - Bauhaus Block Strategy: "A bold identity for a design fair"
+  - Coral Lime Creative Kit: "A creative kit for one campaign"
+  - Fluid Gradient Launch: "Launch a music app"
+  - Halftone Insight Report: "How people choose a brand"
+  - Glass Aurora Proposal: "Add a voice assistant to the app"
+  - Glass White Product Brief: "Test a simpler sign-up flow"
+  - Pastel Glass Lesson: "Should schools limit phones?"
+  - Soft Haze Pitch (trước là Pixel Haze Pitch, slug giữ `pixel-haze-pitch`): "Sleep coaching in one app", pixel đổi thành gradient mượt
+  - Fluted Glass Market Brief: "Why home care will grow"
+  - Motion Blue Pitch: "Shared bikes for short trips"
+  - Mono Client Proposal: "Serve more clients together"
+  - Yellow Mark Proposal: "Try smarter building maintenance"
+- **12 DNA thành template theo chủ đề (prompt v4.1), Trong đã duyệt.** Trước: 15 slide, nội dung giả có tên công ty và năm, bìa ghi tên DNA. Bây giờ: 15–16 slide về một chủ đề, không tên công ty, tên người hay năm, bìa ghi chủ đề. Giữ slug, tên DNA, purpose và style. Không dùng ảnh Pinterest trong slide.
+  - Azure R&D Report: "From prototype to production" (sửa sau góp ý của Trong: 7 slide chart dùng bar gradient thay cho các hình tròn xếp chồng)
+  - Orbit Progress Report: "Warehouse automation progress" (sửa sau góp ý của Trong: slide 1, 8, 16 dùng 4–6 vật thể nhỏ thay cho một vật thể lớn)
+  - Royal Tile Report: "A guide to our marketing channels"
+  - Blue Lime Report (trước là Green Exhibit Report, slug giữ `green-exhibit-report`): "How we cut waste and saved money", style mới xanh dương, kem, lime
+  - Lime Ledger Report: "Revenue by product line"
+  - Mint Bento Report: "Our sustainability results"
+  - Tile Pop Stats: "What employees want at work"
+  - Starburst Metrics Brief: "Quarterly sales by region" (slide 7: ngôi sao xanh đủ tám cánh)
+  - Pop Tile Rollout: "Move everyone to one tool"
+  - Bento Feature Tour: "Design an app for busy students" (sửa sau góp ý của Trong: thẻ xanh, tím, cam đậm hơn và dùng chữ trắng, vì chữ tối khó đọc)
+  - Paper Bento Lesson: "How to read a budget"
+  - Pastel Bento Product Tour: "Meeting notes, written for you"
+  - Bản 15 slide cũ: `Slide-DNA-Viewer/dna-15-slides-2026-12/`. Bản 36 slide: `Slide-DNA-Viewer/new-dna/_revamp/`. Cách gen thay đổi ra sao: `Slide-DNA-Viewer/new-dna/_plans/CHANGELOG-dna-prompt.md`.
+
 ## 2026-12-24
 - **Thêm 11 DNA mới (110 → 121)**, mỗi DNA có 36 slide và 3 sheet (`sheet-1/2/3.jpg`), Trong đã duyệt:
   - Management Decision (nhóm có 7): Crossroad Arrow Decision, Color Overlap Strategy.
